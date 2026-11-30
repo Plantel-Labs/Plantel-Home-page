@@ -13,7 +13,7 @@ const professores = [
     handle: "@proff_jp",
     category: "exatas",
     description: "Professor de física nível ITA, IME, EFOMM. Materiais de qualidade!",
-    imageSrc: "/fotos-professores/JP-foto.jpeg",
+    imageSrc: "/fotos-professores/JP-foto.webp",
   },
   {
     id: "germano",
@@ -22,7 +22,7 @@ const professores = [
     category: "exatas",
     description: "Materiais para concursos militares. Resumos e Apostilas de todas as matérias.",
     fotoClassName: "foto-germano",
-    imageSrc: "/fotos-professores/germano.png",
+    imageSrc: "/fotos-professores/germano.webp",
   },
   {
     id: "pestana",
@@ -31,7 +31,7 @@ const professores = [
     category: "humanas",
     description:
       "Sou especialista em História para Concursos Militares. Atuo há mais de 15 anos ajudando centenas de alunos a conquistar o gabarito nas provas de história da ESA, EsPCEx e CN.",
-    imageSrc: "/fotos-professores/pestana.jpeg",
+    imageSrc: "/fotos-professores/pestana.webp",
   },
   {
     id: "canellas",
@@ -51,7 +51,7 @@ const professores = [
     description:
       "Saber cada dia um pouco mais e usar o conhecimento todos os dias para o bem, esse é o meu verdadeiro caminho. Licenciado em matemática.",
     fotoClassName: "foto-filipe",
-    imageSrc: "/fotos-professores/filipedasexatas.jpg",
+    imageSrc: "/fotos-professores/filipedasexatas.webp",
   },
   {
     id: "heitor",
@@ -61,7 +61,7 @@ const professores = [
     description:
       "Para aqueles que estão planejando aprender inglês, do básico até o avançado. Bem como um excelente preparo para as provas da EFOMM e da EN.",
     fotoClassName: "foto-heitor",
-    imageSrc: "/fotos-professores/Foto - Heitor.png",
+    imageSrc: "/fotos-professores/Foto - Heitor.webp",
   },
   {
     id: "lucas",
@@ -71,7 +71,7 @@ const professores = [
     description:
       "Professor de português. Criador do método OMP - O método Português. Milhares de alunos aprovados nos principais concursos militares do país.",
     fotoClassName: "foto-lucas",
-    imageSrc: "/fotos-professores/foto-lucas.jpeg",
+    imageSrc: "/fotos-professores/foto-lucas.webp",
   },
 ];
 

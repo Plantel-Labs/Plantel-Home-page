@@ -8,12 +8,12 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'));
 const TermsPage = lazy(() => import('./pages/TermsPage.jsx'));
 const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage.jsx'));
 
-export default function SiteRouter() {
-  const isLabs = /^\/plantel-?labs?\/?$/.test(window.location.pathname);
-  const isYouTube = /^\/youtube\/?$/.test(window.location.pathname);
-  const isPrivacy = /^\/(privacidade|politica-de-privacidade)\/?$/.test(window.location.pathname);
-  const isTerms = /^\/(termos|termos-de-uso)\/?$/.test(window.location.pathname);
-  const isCookiePolicy = /^\/(cookies|politica-de-cookies)\/?$/.test(window.location.pathname);
+export default function SiteRouter({ pathname = globalThis.window?.location.pathname }) {
+  const isLabs = /^\/plantel-?labs?\/?$/.test(pathname);
+  const isYouTube = /^\/youtube\/?$/.test(pathname);
+  const isPrivacy = /^\/(privacidade|politica-de-privacidade)\/?$/.test(pathname);
+  const isTerms = /^\/(termos|termos-de-uso)\/?$/.test(pathname);
+  const isCookiePolicy = /^\/(cookies|politica-de-cookies)\/?$/.test(pathname);
   return <Suspense fallback={<p role="status">{t('Carregando…')}</p>}>
     {isCookiePolicy ? <CookiePolicyPage /> : isTerms ? <TermsPage /> : isPrivacy ? <PrivacyPage /> : isYouTube ? <YouTubePage /> : isLabs ? <PlantelLab /> : <App />}
   </Suspense>;

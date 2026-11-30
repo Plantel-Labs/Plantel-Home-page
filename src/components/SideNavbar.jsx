@@ -3,25 +3,25 @@
     id: "instagram",
     label: "Instagram",
     href: "https://www.instagram.com/planteldeduvidas/",
-    imageSrc: "/images/insta.png",
+    imageSrc: "/images/insta.webp",
   },
   {
     id: "discord",
     label: "Discord",
     href: "https://discord.gg/dbKeAz6Y",
-    imageSrc: "/images/discord.png",
+    imageSrc: "/images/discord.webp",
   },
   {
     id: "youtube",
     label: "YouTube",
     href: "https://www.youtube.com/@PlanteldeDuvidas",
-    imageSrc: "/images/youtube.png",
+    imageSrc: "/images/youtube.webp",
   },
   {
     id: "telegram",
     label: "Telegram",
     href: "https://t.me/plantelduvidas",
-    imageSrc: "/images/telegram.png",
+    imageSrc: "/images/telegram.webp",
   },
 ];
 

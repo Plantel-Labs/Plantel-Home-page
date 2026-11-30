@@ -18,7 +18,7 @@ export default function SectionLabs() {
       <div className="labs-showcase" aria-label={t("Projetos desenvolvidos pelo Plantel Labs")}>
         <div className="labs-window-bar" aria-hidden="true"><i /><i /><i /><span>{t("Feito pelo Plantel Labs")}</span></div>
         <div className="labs-project labs-project-main">
-          <img src="/images/plantel-nova.png" width="36" height="36" alt="" />
+          <img src="/images/plantel-nova.webp" width="36" height="36" alt="" />
           <span className="labs-project-kind">{t("COMUNIDADE & CONEXÃO")}</span>
           <h3>Plantel de Dúvidas</h3>
           <p>{t("Um lugar para aprender.")}<br />{t("Uma comunidade para crescer.")}</p>

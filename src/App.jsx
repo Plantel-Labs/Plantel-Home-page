@@ -28,8 +28,8 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [labsNoticeOpen, setLabsNoticeOpen] = useState(false);
-  const [showCalendar, setShowCalendar] = useState(() => window.location.hash === '#calendario');
-  const [showLanguages, setShowLanguages] = useState(() => window.location.hash === '#idiomas');
+  const [showCalendar, setShowCalendar] = useState(() => globalThis.window?.location.hash === '#calendario');
+  const [showLanguages, setShowLanguages] = useState(() => globalThis.window?.location.hash === '#idiomas');
   useScrollReveal(`${showCalendar}-${showLanguages}`);
 
   useEffect(() => {

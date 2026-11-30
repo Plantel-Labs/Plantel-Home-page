@@ -8,25 +8,25 @@ const socialLinks = [
     id: "instagram",
     label: "Instagram",
     href: "https://www.instagram.com/planteldeduvidas/",
-    imageSrc: "/images/instaLogo.png",
+    imageSrc: "/images/instaLogo.webp",
   },
   {
     id: "discord",
     label: "Discord",
     href: "https://discord.com/",
-    imageSrc: "/images/discordLogo.png",
+    imageSrc: "/images/discordLogo.webp",
   },
   {
     id: "youtube",
     label: "YouTube",
     href: "https://www.youtube.com/@PlanteldeDuvidas",
-    imageSrc: "/images/youtubeLogo.png",
+    imageSrc: "/images/youtubeLogo.webp",
   },
   {
     id: "whatsapp",
     label: "WhatsApp",
     href: "https://chat.whatsapp.com/KMwYVUctbqh1sPtlhcs3ip",
-    imageSrc: "/images/LogoZap.png",
+    imageSrc: "/images/LogoZap.webp",
   },
 ];
 

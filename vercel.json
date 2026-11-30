@@ -1,11 +1,126 @@
 {
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efomm",
+      "destination": "/efomm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efomm.html",
+      "destination": "/efomm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/efomm/index.html",
+      "destination": "/efomm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantel-lab",
+      "destination": "/plantellabs",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantel-labs",
+      "destination": "/plantellabs",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantellab",
+      "destination": "/plantellabs",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-privacidade",
+      "destination": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/termos",
+      "destination": "/termos-de-uso",
+      "statusCode": 301
+    },
+    {
+      "source": "/cookies",
+      "destination": "/politica-de-cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/youtube/",
+      "destination": "/youtube",
+      "statusCode": 301
+    },
+    {
+      "source": "/youtube.html",
+      "destination": "/youtube",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantellabs/",
+      "destination": "/plantellabs",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantellabs.html",
+      "destination": "/plantellabs",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacidade/",
+      "destination": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacidade.html",
+      "destination": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/termos-de-uso/",
+      "destination": "/termos-de-uso",
+      "statusCode": 301
+    },
+    {
+      "source": "/termos-de-uso.html",
+      "destination": "/termos-de-uso",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-cookies/",
+      "destination": "/politica-de-cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-cookies.html",
+      "destination": "/politica-de-cookies",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
-    { "source": "/youtube", "destination": "/index.html" },
-    { "source": "/youtube/", "destination": "/index.html" },
-    { "source": "/efomm", "destination": "/efomm/index.html" },
-    { "source": "/efomm/", "destination": "/efomm/index.html" },
-    { "source": "/plantellabs", "destination": "/index.html" },
-    { "source": "/plantellabs/", "destination": "/index.html" },
-    { "source": "/plantel-lab", "destination": "/index.html" }
+    {
+      "source": "/youtube",
+      "destination": "/youtube.html"
+    },
+    {
+      "source": "/plantellabs",
+      "destination": "/plantellabs.html"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/privacidade.html"
+    },
+    {
+      "source": "/termos-de-uso",
+      "destination": "/termos-de-uso.html"
+    },
+    {
+      "source": "/politica-de-cookies",
+      "destination": "/politica-de-cookies.html"
+    }
   ]
 }

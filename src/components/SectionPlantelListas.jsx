@@ -9,7 +9,7 @@ export default function SectionPlantelListas() {
       <div className="listas-inner">
         <div className="listas-copy">
           <div className="listas-brand">
-            <img src="/images/plantel-listas-icon.png" alt="" />
+            <img src="/images/plantel-listas-icon.webp" alt="" />
             <div><strong>Plantel Listas</strong><span>Plantel de Dúvidas</span></div>
           </div>
           <span className="listas-eyebrow">SEUS MATERIAIS EM UM SÓ LUGAR</span>
@@ -20,7 +20,7 @@ export default function SectionPlantelListas() {
           </a>
         </div>
         <div className="listas-mark" aria-hidden="true">
-          <img src="/images/plantel-listas-nova.jpg" alt="" />
+          <img src="/images/plantel-listas-nova.webp" alt="Acervo de materiais de estudo do Plantel Listas" />
         </div>
       </div>
     </section>

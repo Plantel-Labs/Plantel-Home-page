@@ -785,27 +785,27 @@ header {
 }
 
 .hero-parceiro[data-parceiro="cosseno"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/cosseno.png");
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/cosseno.webp");
   background-position: center 0px;
 }
 
 .hero-parceiro[data-parceiro="fenix"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix.png");
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix.webp");
   background-position: center 100px;
 }
 
 .hero-parceiro[data-parceiro="japa"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/japa.png");
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/japa.webp");
   background-position: center 50px;
 }
 
 .hero-parceiro[data-parceiro="puppin"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/puppin.png");
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/puppin.webp");
   background-position: center -25px;
 }
 
 .hero-parceiro[data-parceiro="mobius"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/fundo-mobius.png");
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/fundo-mobius.webp");
   background-position: center 90px;
 }
 
@@ -2116,25 +2116,25 @@ body.dark-theme .hamburger .bar:after {
 /* Imagens mobile para parceiros (mantido) */
 @media (max-width: 768px) {
   .hero-parceiro[data-parceiro="cosseno"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/cosseno-cel.png");
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/cosseno-cel.webp");
     background-position: center 25px;
   }
 
 .hero-parceiro[data-parceiro="fenix"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix-cel.png");
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix-cel.webp");
     background-position: center 50px;
   }
 
   .hero-parceiro[data-parceiro="japa"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/japa-cel.png");
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/japa-cel.webp");
   }
 
   .hero-parceiro[data-parceiro="puppin"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/puppin-cel.png");
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/puppin-cel.webp");
   }
 
   .hero-parceiro[data-parceiro="mobius"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/mobius-cel.png");
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/mobius-cel.webp");
     background-position: center 25px;
   }
   

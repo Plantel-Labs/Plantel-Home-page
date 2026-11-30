@@ -24,13 +24,11 @@ export default function YouTubePage() {
   const [scenePaused, setScenePaused] = useState(false);
   const [subject, setSubject] = useState('Todos');
   const lessons = subject === 'Todos' ? covers : covers.filter(video => video.subject === subject);
-  const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [reduced, setReduced] = useState(() => globalThis.window?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false);
 
   const scenePlaying = ready && !scenePaused && !reduced;
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = 'YouTube · Plantel de Dúvidas';
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     const update = () => {
@@ -58,7 +56,6 @@ export default function YouTubePage() {
     window.addEventListener('resize', schedule);
     motion.addEventListener('change', schedule);
     return () => {
-      document.title = previous;
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -68,7 +65,7 @@ export default function YouTubePage() {
   return <div className="youtube-page">
     <nav ref={navigation} className="youtube-page-nav" aria-label="YouTube">
       <a className="yt-back" href="/#redes" aria-label={t('Voltar ao Plantel')}><ArrowLeft size={18} aria-hidden="true" /><span>{t('Voltar ao Plantel')}</span></a>
-      <a className="yt-home-logo" href="/" aria-label="Plantel"><img src="/images/plantel-nova.png" width="28" height="28" alt="Plantel" /></a>
+      <a className="yt-home-logo" href="/" aria-label="Plantel"><img src="/images/plantel-nova.webp" width="28" height="28" alt="Plantel" /></a>
       <div className="yt-nav-actions"><a className="yt-watch" href={channel} target="_blank" rel="noopener noreferrer">{t('Conhecer o canal')}</a></div>
     </nav>
     <main className="youtube-page-main">

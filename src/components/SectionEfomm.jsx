@@ -43,7 +43,7 @@ export default function SectionEfomm() {
       <a ref={cardRef} className={`efomm-card${highlighted ? " is-scroll-highlighted" : ""}`} href={EFOMM_URL}>
         <div className="efomm-emblem">
           <img
-            src="/images/efomm.png"
+            src="/images/efomm.webp"
             alt={t("Brasão da EFOMM")}
             width="240"
             height="240"

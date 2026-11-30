@@ -5,7 +5,7 @@ function efommPath(server) {
   server.middlewares.use((request, response, next) => {
     const url = new URL(request.url, 'http://localhost');
     if (url.pathname === '/efomm') {
-      response.writeHead(302, { Location: `/efomm/${url.search}` });
+      response.writeHead(301, { Location: `/efomm/${url.search}` });
       response.end();
       return;
     }

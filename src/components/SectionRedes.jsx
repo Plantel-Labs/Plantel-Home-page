@@ -6,7 +6,7 @@ const redes = [
     description:
       t("Acompanhe nossas divulgações, novidades e acesso ao drive do Plantel no link da bio."),
     href: "https://www.instagram.com/planteldeduvidas/",
-    imageSrc: "/images/instaLogo.png",
+    imageSrc: "/images/instaLogo.webp",
   },
   {
     id: "discord",
@@ -14,35 +14,35 @@ const redes = [
     description:
       t("Espaço criado para aqueles que buscam fortificar seus estudos com metas diárias e mensais bem como participar de sessões de estudo."),
     href: "https://discord.gg/dbKeAz6Y",
-    imageSrc: "/images/discord.png",
+    imageSrc: "/images/discord.webp",
   },
   {
     id: "youtube",
     title: "YouTube",
     description: t("Aulas, resoluções e conteúdos voltados para o ramo militar."),
     href: "https://www.youtube.com/@PlanteldeDuvidas",
-    imageSrc: "/images/youtubeLogo.png",
+    imageSrc: "/images/youtubeLogo.webp",
   },
   {
     id: "whatsapp-1",
     title: "WhatsApp",
     description: t("Comunidade do WhatsApp 1. Acesso ao Plantel Ψ"),
     href: "https://chat.whatsapp.com/KMwYVUctbqh1sPtlhcs3ip",
-    imageSrc: "/images/LogoZap.png",
+    imageSrc: "/images/LogoZap.webp",
   },
   {
     id: "whatsapp-2",
     title: "WhatsApp",
     description: t("Comunidade do WhatsApp 2. Acesso ao Plantel Σ"),
     href: "https://chat.whatsapp.com/G8CA8y1gvKlJ7I4tKMO7dZ",
-    imageSrc: "/images/LogoZap.png",
+    imageSrc: "/images/LogoZap.webp",
   },
   {
     id: "telegram",
     title: "Telegram",
     description: t("Extensão das atividades que ocorrem nas outras comunidades."),
     href: "https://t.me/plantelduvidas",
-    imageSrc: "/images/telegram.png",
+    imageSrc: "/images/telegram.webp",
   },
 ];
 

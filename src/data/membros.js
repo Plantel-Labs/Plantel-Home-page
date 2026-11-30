@@ -2,7 +2,7 @@ const membros = [
   {
     nome: "Ygor Esteves",
     cargo: "CEO",
-    foto: "/images/membros/Ygor.jpg",
+    foto: "/images/membros/Ygor.webp",
     tecnologias: [],
     descricao:
       "CEO do Plantel de Dúvidas e gerente de projetos."
@@ -10,14 +10,14 @@ const membros = [
   {
     nome: "Eduardo Hastenreiter",
     cargo: "CEO",
-    foto: "/images/membros/Eduardo2.jpeg",
+    foto: "/images/membros/Eduardo2.webp",
     tecnologias: [],
     descricao:"CEO do Plantel de Dúvidas e incentivador do projeto."
   },
   {
     nome: "Vitor Rodrigues Campelo",
     cargo: "CPO - Chief Product Officer",
-    foto: "/images/membros/Vitor.jpeg",
+    foto: "/images/membros/Vitor.webp",
     tecnologias: [],
     descricao:
       "Responsável pelo desenvolvimento dos sistemas."
@@ -25,7 +25,7 @@ const membros = [
   {
     nome: "Gabriel",
     cargo: "Desenvolvedor",
-    foto: "/images/membros/Gabriel.jpeg",
+    foto: "/images/membros/Gabriel.webp",
     tecnologias: [],
     descricao:
       "Responsável pela organização e desenvolvimento dos sistemas."
@@ -33,7 +33,7 @@ const membros = [
   {
     nome: "Pedro",
     cargo: "Desenvolvedor",
-    foto: "/images/membros/Pedro.jpeg",
+    foto: "/images/membros/Pedro.webp",
     tecnologias: [],
     descricao:
       "Responsável pelo desenvolvimento dos sistemas."
@@ -41,7 +41,7 @@ const membros = [
   {
     nome: "Samuel Davy Valentim",
     cargo: "Desenvolvedor",
-    foto: "/images/membros/Samuel.jpeg",
+    foto: "/images/membros/Samuel.webp",
     tecnologias: [],
     descricao:
       "Responsável pelo desenvolvimento dos sistemas."
@@ -49,7 +49,7 @@ const membros = [
   {
     nome: "Miqueias Carvalho",
     cargo: "Desenvolvedor",
-    foto: "/images/membros/Miqueias2.png",
+    foto: "/images/membros/Miqueias2.webp",
     tecnologias: [],
     descricao:
       "Responsável pelo desenvolvimento dos sistemas."

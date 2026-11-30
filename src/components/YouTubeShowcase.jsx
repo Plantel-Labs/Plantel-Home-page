@@ -19,7 +19,7 @@ export default function YouTubeShowcase() {
   };
   return <div className="youtube-showcase" aria-labelledby="youtube-heading">
     <div className="youtube-intro">
-      <span className="youtube-brand"><img src="/images/youtubeLogo.png" width="24" height="24" alt="" /> Plantel no YouTube</span>
+      <span className="youtube-brand"><img src="/images/youtubeLogo.webp" width="24" height="24" alt="" /> Plantel no YouTube</span>
       <h3 id="youtube-heading">{t('Aprender também é dar play.')}</h3>
       <p>{t('Aulas, resoluções e conteúdos voltados para o ramo militar.')}</p>
     </div>

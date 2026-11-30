@@ -17,18 +17,18 @@ export const exams = [
 ];
 
 export const examLogos = {
-  ime: 'ime.png',
-  ita: 'ita.png',
-  afa: 'afa.png',
-  en: 'escola-naval.png',
-  efomm: 'efomm.png',
-  esa: 'esa-logo-clean.png',
-  espcex: 'espcex-logo.png',
-  eear1: 'eear-logo-clean.png',
-  eear2: 'eear-logo-clean.png',
+  ime: 'ime.webp',
+  ita: 'ita.webp',
+  afa: 'afa.webp',
+  en: 'escola-naval.webp',
+  efomm: 'efomm.webp',
+  esa: 'esa-logo-clean.webp',
+  espcex: 'espcex-logo.webp',
+  eear1: 'eear-logo-clean.webp',
+  eear2: 'eear-logo-clean.webp',
   epcar: 'epcar-logo.svg',
-  cn: 'colegio-naval-logo.png',
-  eam: 'eam-logo.png',
+  cn: 'colegio-naval-logo.webp',
+  eam: 'eam-logo.webp',
 };
 
 export function remaining(date, now) {

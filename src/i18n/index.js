@@ -40,5 +40,3 @@ export function changeLanguage(code) {
   if (url.href === window.location.href) window.location.reload();
   else window.location.assign(url.href);
 }
-
-if (typeof document !== 'undefined') document.title = t('Plantel de Dúvidas | Comunidade de estudos');

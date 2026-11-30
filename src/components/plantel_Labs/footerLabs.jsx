@@ -1,5 +1,5 @@
 // import { Link } from "react-router-dom";
-import logo from "../../assets/logo_plantel1.png";
+import logo from "../../assets/logo_plantel1.webp";
 
 
 const irPara = (event, id) => {

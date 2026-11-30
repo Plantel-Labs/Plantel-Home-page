@@ -1,0 +1,61 @@
+{
+  "origin": "https://planteldeduvidas.com.br",
+  "organization": {
+    "name": "Plantel de Dúvidas",
+    "telephone": "+5524999216327",
+    "logo": "/images/plantel-nova.webp",
+    "email": [
+      "planteldeduvidas@gmail.com",
+      "plantelduvidas@gmail.com"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/planteldeduvidas/",
+      "https://www.youtube.com/@PlanteldeDuvidas",
+      "https://t.me/plantelduvidas"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/",
+      "label": "Início",
+      "title": "Plantel de Dúvidas | Comunidade de estudos",
+      "description": "Encontre materiais de estudo, calendários de concursos, grupos de apoio e parceiros para a sua preparação."
+    },
+    {
+      "path": "/efomm/",
+      "label": "EFOMM",
+      "title": "Preparação para a EFOMM | Plantel de Dúvidas",
+      "description": "Conheça a prova da EFOMM, consulte as matérias e encontre cursos, descontos e um grupo de apoio para a preparação."
+    },
+    {
+      "path": "/youtube",
+      "label": "YouTube",
+      "title": "Aulas no YouTube | Plantel de Dúvidas",
+      "description": "Assista a aulas, resoluções de questões e playlists do Plantel de Dúvidas para concursos e vestibulares."
+    },
+    {
+      "path": "/plantellabs",
+      "label": "Plantel Labs",
+      "title": "Plantel Labs | Produtos digitais do Plantel",
+      "description": "Conheça a equipe do Plantel Labs e os projetos de design e desenvolvimento que dão suporte à comunidade."
+    },
+    {
+      "path": "/privacidade",
+      "label": "Privacidade",
+      "title": "Política de Privacidade | Plantel de Dúvidas",
+      "description": "Saiba como o Plantel de Dúvidas trata dados pessoais e como exercer seus direitos de privacidade."
+    },
+    {
+      "path": "/termos-de-uso",
+      "label": "Termos de uso",
+      "title": "Termos de Uso | Plantel de Dúvidas",
+      "description": "Consulte as condições de uso do site, das ferramentas e dos materiais do Plantel de Dúvidas."
+    },
+    {
+      "path": "/politica-de-cookies",
+      "label": "Política de cookies",
+      "title": "Política de Cookies | Plantel de Dúvidas",
+      "description": "Entenda como o Plantel de Dúvidas usa cookies e armazenamento local e como gerenciar suas preferências."
+    }
+  ]
+}

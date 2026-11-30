@@ -109,7 +109,7 @@ export default function Header({
         window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }}>
       <img
-        src="/images/plantel-nova.png"
+        src="/images/plantel-nova.webp"
         alt="Plantel"
         className="logo"
       />
@@ -117,7 +117,7 @@ export default function Header({
       {/*
         Como colocar a imagem do logo:
         1) Coloque o arquivo em public/images/
-        2) Troque src="#" por src="/images/plantel-nova.png"
+        2) Troque src="#" por src="/images/plantel-nova.webp"
         Ou importe:
         import logo from "../assets/plantel-nova.png"; src={logo}
       */}
@@ -188,11 +188,11 @@ export default function Header({
         href="https://chat.whatsapp.com/KMwYVUctbqh1sPtlhcs3ip"
         rel="noopener noreferrer"
       >
-        <img src="/images/LogoZap.png" id="logo-header-zap" alt="Logo WhatsApp" />
+        <img src="/images/LogoZap.webp" id="logo-header-zap" alt="Logo WhatsApp" />
         {/*
           Como colocar a imagem do WhatsApp:
           1) public/images/LogoZap.png
-          2) src="/images/LogoZap.png"
+          2) src="/images/LogoZap.webp"
         */}
         <span>{t("Entrar no Plantel")}</span>
       </a>

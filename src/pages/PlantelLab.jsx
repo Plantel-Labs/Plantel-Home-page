@@ -1,6 +1,6 @@
 // import { useState } from "react";
 // import { Link } from "react-router-dom";
-// import logo from "../assets/logo_plantel1.png";
+// import logo from "../assets/logo_plantel1.webp";
 import membros from "../data/membros.js";
 import { useRevelar } from "../hooks/useScrollRevealLabs.js";
 import MembroCard from "../components/plantel_Labs/membroCard.jsx";
@@ -60,6 +60,7 @@ export default function PlantelLab() {
         <PlantelBackdrop />
         <BacktoTop/>
         <Header />
+        <main>
         <section className="plab-intro " id="home">
             <h1 className="plab-intro__title revelar">
               O time por trás dos produtos <span>digitais</span> do Plantel
@@ -206,10 +207,11 @@ export default function PlantelLab() {
             </div>
 
             <div className="plab-cta__media revelar">
-              <img src="/images/time-plantel.png" alt="Equipe do Plantel Labs" loading="lazy" />
+              <img src="/images/time-plantel.webp" alt="Equipe do Plantel Labs" loading="lazy" />
             </div>
           </div>
         </section>
+        </main>
         <Footer />
         {toast && <div className="plab-toast" role="status">{toast}</div>}
       </div>

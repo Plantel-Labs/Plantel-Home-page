@@ -9,7 +9,7 @@ const communities = [
     title: "Plantel de Exatas",
     emoji: "",
     imageAlt: "Logo Plantel de Exatas",
-    imageSrc: "/images/plantel-comunidades.jpg",
+    imageSrc: "/images/plantel-comunidades.webp",
     text:
       t("Comunidade colaborativa das ciências exatas onde todos têm voz e espaço para aprender. Dúvidas são o ponto de partida para debates ricos e acessíveis."),
     bullets: [
@@ -22,7 +22,7 @@ const communities = [
     id: "listas",
     title: "Plantel Listas",
     imageAlt: "Logo Plantel Listas",
-    imageSrc: "/images/plantel-listas-nova.jpg",
+    imageSrc: "/images/plantel-listas-nova.webp",
     text:
       t("A aura do Plantel. Caminho máximo para quem busca materiais de qualidade para se aprofundar e praticar os estudos nos mais diversos assuntos dos vestibulares."),
     extra:
@@ -32,7 +32,7 @@ const communities = [
     id: "redacao",
     title: "Plantel de Redação",
     imageAlt: "Logo Plantel de Redação",
-    imageSrc: "/images/plantel-comunidades.jpg",
+    imageSrc: "/images/plantel-comunidades.webp",
     text:
       t("Ambiente voltado ao desenvolvimento da redação, repertório crítico e prática textual, com análises de diferentes mestres e participação ativa dos alunos."),
     bullets: [
@@ -46,7 +46,7 @@ const communities = [
     id: "humanas",
     title: "Plantel de Humanas e Linguagens",
     imageAlt: "Logo Plantel de Humanas e Linguagens",
-    imageSrc: "/images/plantel-comunidades.jpg",
+    imageSrc: "/images/plantel-comunidades.webp",
     text:
       t("Enfoque na resolução de questões das Escolas Militares e Vestibulares de modo geral."),
     bullets: ["EsPCEx", "ESA", "Colégio Naval", t("Demais vestibulares")],
@@ -55,7 +55,7 @@ const communities = [
     id: "compra-vendas",
     title: "Plantel: Compra/Vendas de materiais",
     imageAlt: "Logo Plantel Compra/Vendas",
-    imageSrc: "/images/plantel-comunidades.jpg",
+    imageSrc: "/images/plantel-comunidades.webp",
     text:
       t("Espaço de divulgação de materiais relativos ao campo dos estudos: livros, mesas digitalizadoras, tablets e etc."),
     extra:
@@ -65,7 +65,7 @@ const communities = [
     id: "iteanos",
     title: "Grupo Pré-Iteanos",
     imageAlt: "Logo Grupo Pré-Iteanos",
-    imageSrc: "/images/LogoIteano.png",
+    imageSrc: "/images/LogoIteano.webp",
     text: t("Enfoque na resolução de questões de ITA/IME + Networking."),
     bullets: [t("+580 membros"), t("Questões para investir fosfato")],
   },
@@ -73,7 +73,7 @@ const communities = [
     id: "networking",
     title: "Plantel Networking",
     imageAlt: "Logo Plantel Networking",
-    imageSrc: "/images/plantel-comunidades.jpg",
+    imageSrc: "/images/plantel-comunidades.webp",
     text:
       t("Esclarecer dúvidas gerais sobre concursos e estudos, com espaço para conversas moderadas e saudáveis."),
     bullets: [t("+250 membros")],
@@ -85,7 +85,7 @@ export default function SectionComunidades() {
   const dotsRef = useRef(null);
   const elapsedRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [isPaused, setIsPaused] = useState(() => globalThis.window?.matchMedia("(prefers-reduced-motion: reduce)").matches ?? false);
 
   const goTo = useCallback((index) => {
     const track = trackRef.current;
@@ -181,7 +181,7 @@ export default function SectionComunidades() {
         {communities.map((community, index) => (
           <article key={community.id} className={`community-slide${index === activeIndex ? " is-active" : ""}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} ${t("de")} ${communities.length}: ${community.title}`}>
             <div className="community-slide-heading">
-              <div className={`community-logo-frame${community.imageSrc === "/images/plantel-comunidades.jpg" ? " community-logo-frame-zoom" : ""}`}>
+              <div className={`community-logo-frame${community.imageSrc === "/images/plantel-comunidades.webp" ? " community-logo-frame-zoom" : ""}`}>
                 <img
                   src={community.imageSrc}
                   className="community-slide-logo"

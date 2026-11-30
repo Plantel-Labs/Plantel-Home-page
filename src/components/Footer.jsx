@@ -1,3 +1,4 @@
+import seo from '../data/seo.json';
 import { t } from '../i18n/index.js';
 import LanguageSelector from './LanguageSelector.jsx';
 import './Footer.css';
@@ -14,7 +15,7 @@ export default function Footer({ menuItems, onAnchorClick }) {
         <div className="footer-brand">
           <a className="footer-brand-heading" href="/#sobre" onClick={(event) => handleMenuClick(event, '#sobre')}>
           <img
-            src="/images/plantel-nova.png"
+            src="/images/plantel-nova.webp"
             alt="Logo Plantel de Dúvidas"
             className="footer-logo"
           />
@@ -52,6 +53,7 @@ export default function Footer({ menuItems, onAnchorClick }) {
           <a href="mailto:plantelduvidas@gmail.com?subject=Contato%20-%20Plantel%20de%20D%C3%BAvidas">
             plantelduvidas@gmail.com
           </a>
+          <a href={'tel:' + seo.organization.telephone}>{seo.organization.telephone}</a>
           <a href="https://www.instagram.com/planteldeduvidas/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>

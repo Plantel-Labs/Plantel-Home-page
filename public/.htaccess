@@ -1,6 +1,19 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(plantel-?labs?|youtube)/?$ /index.html [L]
+
+  RewriteCond %{HTTP_HOST} ^www\.planteldeduvidas\.com\.br$ [NC]
+  RewriteRule ^ https://planteldeduvidas.com.br%{REQUEST_URI} [R=301,L,NE]
+  RewriteRule ^efomm$ /efomm/ [R=301,L]
+  RewriteRule ^efomm(?:/index)?\.html$ /efomm/ [R=301,L]
+  RewriteRule ^(plantel-labs?|plantellab)/?$ /plantellabs [R=301,L]
+  RewriteRule ^politica-de-privacidade/?$ /privacidade [R=301,L]
+  RewriteRule ^termos/?$ /termos-de-uso [R=301,L]
+  RewriteRule ^cookies/?$ /politica-de-cookies [R=301,L]
+  RewriteRule ^(youtube|plantellabs|privacidade|termos-de-uso|politica-de-cookies)/$ /$1 [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(youtube|plantellabs|privacidade|termos-de-uso|politica-de-cookies)\.html[?\s]
+  RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+  RewriteRule ^(youtube|plantellabs|privacidade|termos-de-uso|politica-de-cookies)$ $1.html [L]
 </IfModule>

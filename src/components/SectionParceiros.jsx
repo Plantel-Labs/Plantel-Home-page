@@ -6,7 +6,7 @@ const parceiros = [
     link: "https://cosseno.com",
     className: "logo-parceiros logo-cosseno",
     label: t("Plataforma do Cosseno"),
-    imageSrc: "/Logo_parceiros/cosseno_logo.jpeg",
+    imageSrc: "/Logo_parceiros/cosseno_logo.webp",
   },
   {
     id: "fenix",
@@ -14,7 +14,7 @@ const parceiros = [
     link: "https://fenixconcursosmilitares.com.br/",
     className: "logo-parceiros logo-fenix",
     label: "Fênix Concursos Militares",
-    imageSrc: "/Logo_parceiros/logofenix.png",
+    imageSrc: "/Logo_parceiros/logofenix.webp",
   },
   {
     id: "puppin",
@@ -26,7 +26,7 @@ const parceiros = [
     ],
     className: "logo-parceiros",
     label: t("Mentoria de Redação, prof. Thay Puppin"),
-    imageSrc: "/Logo_parceiros/logo-puppin.png",
+    imageSrc: "/Logo_parceiros/logo-puppin.webp",
   },
 ];
 
