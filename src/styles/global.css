@@ -889,7 +889,7 @@ header {
   list-style: none;
   margin: 0;
   padding: 0.5rem;
-  background-color: rgba(238, 242, 245, 0.4);
+  background-color: rgba(37, 53, 69, 0.8);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   display: flex;
@@ -925,15 +925,8 @@ header {
 }
 
 .navbar a img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.navbar a img.navbar-icon-telegram {
-  width: 74%;
-  height: auto;
-  object-fit: contain;
+  width: 24px;
+  height: 24px;
 }
 
 .navbar a span {
