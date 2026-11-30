@@ -57,7 +57,7 @@ export default function Footer({ menuItems, onAnchorClick }) {
           <a href="mailto:plantelduvidas@gmail.com?subject=Contato%20-%20Plantel%20de%20D%C3%BAvidas">
             plantelduvidas@gmail.com
           </a>
-          <a href={whatsappUrl} aria-label={t("Fale com o Plantel pelo WhatsApp") + " " + telephone} target="_blank" rel="noopener noreferrer">{telephone}</a>
+          <a href={whatsappUrl} aria-label={t("Fale com o Plantel pelo WhatsApp")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.instagram.com/planteldeduvidas/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
