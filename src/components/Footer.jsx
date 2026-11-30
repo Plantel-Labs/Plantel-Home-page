@@ -5,6 +5,9 @@ import './Footer.css';
 
 export default function Footer({ menuItems, onAnchorClick }) {
   const { address, legalName, taxID, telephone } = seo.organization;
+  const whatsappMessage = t("Olá! Vim pelo site do Plantel de Dúvidas e gostaria de saber mais sobre a comunidade e os materiais de estudo.");
+  const whatsappUrl = "https://wa.me/" + telephone.replace(/^\+/, "") + "?text=" + encodeURIComponent(whatsappMessage);
+
   const handleMenuClick = (event, targetId) => {
     event.preventDefault();
     onAnchorClick(targetId);
@@ -54,7 +57,7 @@ export default function Footer({ menuItems, onAnchorClick }) {
           <a href="mailto:plantelduvidas@gmail.com?subject=Contato%20-%20Plantel%20de%20D%C3%BAvidas">
             plantelduvidas@gmail.com
           </a>
-          <a href={'tel:' + telephone}>{telephone}</a>
+          <a href={whatsappUrl} aria-label={t("Fale com o Plantel pelo WhatsApp") + " " + telephone} target="_blank" rel="noopener noreferrer">{telephone}</a>
           <a href="https://www.instagram.com/planteldeduvidas/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
