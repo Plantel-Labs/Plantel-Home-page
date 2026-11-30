@@ -46,7 +46,7 @@ function formatDate(exam) {
   return new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo', ...(!exam.dateOnly && { hour: '2-digit', minute: '2-digit' }) }).format(new Date(exam.date));
 }
 
-export default function ExamCalendar({ isDarkMode, onToggleDarkMode }) {
+export default function ExamCalendar({ isDarkMode, onToggleDarkMode, onBack }) {
   const now = useClock();
   const [filter, setFilter] = useState('all');
   const [displayedFilter, setDisplayedFilter] = useState('all');
@@ -79,7 +79,7 @@ export default function ExamCalendar({ isDarkMode, onToggleDarkMode }) {
     return () => { document.title = previous; };
   }, []);
   return <div className="exam-page">
-    <div className="calendar-topbar"><a href="#calendario-preview"><ArrowLeft size={17} /> {t("Voltar ao Plantel")}</a><img src="/images/plantel-nova.webp" width="28" height="28" alt="Plantel" /><button type="button" onClick={onToggleDarkMode} aria-label={t("Alternar tema")}>{isDarkMode ? <Sun size={18} /> : <Moon size={18} />}</button></div>
+    <div className="calendar-topbar"><a href="/" onClick={onBack}><ArrowLeft size={17} /> {t("Voltar ao Plantel")}</a><img src="/images/plantel-nova.webp" width="28" height="28" alt="Plantel" /><button type="button" onClick={onToggleDarkMode} aria-label={t("Alternar tema")}>{isDarkMode ? <Sun size={18} /> : <Moon size={18} />}</button></div>
     <main className="calendar-main">
       <div className="calendar-page-heading"><span className="calendar-eyebrow">{t("UM OBJETIVO. UM DIA DE CADA VEZ.")}</span><h1>{t("Seu futuro.")}<br /><span>{t("Cada vez mais perto.")}</span></h1><p>{t("As datas que importam para a sua preparação,")}<br />{t("reunidas em um só lugar.")}</p></div>
       <div className="calendar-filters" role="group" aria-label={t("Filtrar concursos")}>{[['all', t("Todos")], ['upcoming', t("Próximas provas")], ['pending', t("Em conferência")], ['past', t("Provas passadas")]].map(([value, label]) => <button type="button" key={value} aria-pressed={filter === value} onClick={() => changeFilter(value)}>{label}</button>)}</div>

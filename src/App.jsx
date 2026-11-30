@@ -1,5 +1,5 @@
 import { t } from './i18n/index.js';
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "./components/Header.jsx";
 import MobileMenu from "./components/MobileMenu.jsx";
 import Hero from "./components/Hero.jsx";
@@ -30,6 +30,7 @@ export default function App() {
   const [labsNoticeOpen, setLabsNoticeOpen] = useState(false);
   const [showCalendar, setShowCalendar] = useState(() => globalThis.window?.location.hash === '#calendario');
   const [showLanguages, setShowLanguages] = useState(() => globalThis.window?.location.hash === '#idiomas');
+  const returningFromCalendar = useRef(false);
   useScrollReveal(`${showCalendar}-${showLanguages}`);
 
   useEffect(() => {
@@ -119,7 +120,22 @@ export default function App() {
     []
   );
 
-  if (showCalendar) return <><ExamCalendar isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} /><ReadingControls /></>;
+  useEffect(() => {
+    if (showCalendar || !returningFromCalendar.current) return;
+    returningFromCalendar.current = false;
+    document.getElementById('calendario-preview')?.scrollIntoView();
+  }, [showCalendar]);
+
+  function returnFromCalendar(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', pathname + search);
+    returningFromCalendar.current = true;
+    setShowCalendar(false);
+  }
+
+  if (showCalendar) return <><ExamCalendar onBack={returnFromCalendar} isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(prev => !prev)} /><ReadingControls /></>;
 
   return (
     <>
