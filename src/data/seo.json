@@ -12,7 +12,17 @@
       "https://www.instagram.com/planteldeduvidas/",
       "https://www.youtube.com/@PlanteldeDuvidas",
       "https://t.me/plantelduvidas"
-    ]
+    ],
+    "legalName": "Plantel de Duvidas Educacao e Ensino Ltda",
+    "taxID": "67.044.178/0001-05",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Visconde de Pirajá, 414, sala 718",
+      "addressLocality": "Rio de Janeiro",
+      "addressRegion": "RJ",
+      "postalCode": "22410-905",
+      "addressCountry": "BR"
+    }
   },
   "pages": [
     {

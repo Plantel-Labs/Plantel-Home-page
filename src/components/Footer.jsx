@@ -4,6 +4,7 @@ import LanguageSelector from './LanguageSelector.jsx';
 import './Footer.css';
 
 export default function Footer({ menuItems, onAnchorClick }) {
+  const { address, legalName, taxID, telephone } = seo.organization;
   const handleMenuClick = (event, targetId) => {
     event.preventDefault();
     onAnchorClick(targetId);
@@ -53,7 +54,7 @@ export default function Footer({ menuItems, onAnchorClick }) {
           <a href="mailto:plantelduvidas@gmail.com?subject=Contato%20-%20Plantel%20de%20D%C3%BAvidas">
             plantelduvidas@gmail.com
           </a>
-          <a href={'tel:' + seo.organization.telephone}>{seo.organization.telephone}</a>
+          <a href={'tel:' + telephone}>{telephone}</a>
           <a href="https://www.instagram.com/planteldeduvidas/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
@@ -63,7 +64,8 @@ export default function Footer({ menuItems, onAnchorClick }) {
       <div className="footer-bottom">
         <div className="footer-legal-meta">
           <p>Copyright © 2026 Plantel de Dúvidas. Todos os direitos reservados.</p>
-          <span>Brasil</span>
+          <p>{legalName} · CNPJ {taxID}</p>
+          <p>{address.streetAddress} · {address.addressLocality}/{address.addressRegion} · CEP {address.postalCode}</p>
         </div>
         <div className="footer-legal-row">
           <div className="footer-legal-links">
