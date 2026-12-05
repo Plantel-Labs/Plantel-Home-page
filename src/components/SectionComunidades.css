@@ -81,21 +81,8 @@
 .community-status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 1025px) and ((pointer: fine) or (pointer: none)) {
-  .secao.community-section {
-    padding-inline: 0;
-  }
-
-  .community-track {
-    padding-inline: 18px;
-  }
-
-  .community-slide {
-    flex-basis: 100%;
-  }
-
-  .community-slide > * {
-    max-width: 1000px;
-    margin-inline: auto;
+  .community-slide:not(.is-active) {
+    opacity: 0;
   }
 }
 

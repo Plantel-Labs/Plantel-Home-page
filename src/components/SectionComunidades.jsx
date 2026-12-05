@@ -140,7 +140,7 @@ export default function SectionComunidades() {
   };
 
   return (
-    <section id={t("comunidades")} className="secao community-section">
+    <section id={t("comunidades")} className="secao">
       <h2>{t("Comunidades")}</h2>
       <div className="line"></div>
       <div className="container-numbers">
