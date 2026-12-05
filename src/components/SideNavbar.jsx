@@ -1,4 +1,6 @@
-﻿const sideLinks = [
+﻿import { useState } from "react";
+
+const sideLinks = [
   {
     id: "instagram",
     label: "Instagram",
@@ -26,12 +28,24 @@
 ];
 
 export default function SideNavbar() {
+  const [hoveredLink, setHoveredLink] = useState(null);
+
   return (
     <nav className="navbar">
       <ul>
         {sideLinks.map((link) => (
           <li key={link.id}>
-            <a href={link.href} target="_blank" rel="noopener noreferrer">
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-hovered={hoveredLink === link.id ? "" : undefined}
+              onPointerMove={(event) => {
+                if (event.pointerType !== "touch") setHoveredLink(link.id);
+              }}
+              onPointerLeave={() => setHoveredLink(null)}
+              onClick={() => setHoveredLink(null)}
+            >
               <img src={link.imageSrc} width="24" height="24" alt="" />
               <span>{link.label}</span>
             </a>

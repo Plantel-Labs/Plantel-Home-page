@@ -917,9 +917,7 @@ header {
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.navbar a:hover,
-.navbar a:focus,
-.navbar a.active {
+.navbar a:is(:focus-visible, [data-hovered]) {
   background-color: #2e7d32;
   box-shadow: 0px 14px 60px #4caf50;
 }
@@ -943,9 +941,7 @@ header {
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.navbar a:hover span,
-.navbar a:focus span,
-.navbar a.active span {
+.navbar a:is(:focus-visible, [data-hovered]) span {
   transform: scale(1);
   opacity: 1;
 }
