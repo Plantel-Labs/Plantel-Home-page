@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { t } from '../i18n/index.js';
 
@@ -41,6 +41,9 @@ const parceiros = [
 
 export default function SectionParceiros() {
   const [copyStatus, setCopyStatus] = useState("");
+  const resetCopyTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(resetCopyTimer.current), []);
 
   async function copyCoupon() {
     try {
@@ -49,6 +52,9 @@ export default function SectionParceiros() {
     } catch {
       setCopyStatus("error");
     }
+
+    clearTimeout(resetCopyTimer.current);
+    resetCopyTimer.current = setTimeout(() => setCopyStatus(""), 2000);
   }
 
   const copyMessage = {
