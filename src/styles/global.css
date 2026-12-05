@@ -746,6 +746,13 @@ header {
   margin-bottom: 10vh;
 }
 
+@media (min-width: 1025px) and ((pointer: fine) or (pointer: none)) {
+  #parceiros > .hero-parceiro {
+    /* 12.5% of the 80%-wide content area offsets the section's 10% padding. */
+    margin-inline: -12.5%;
+  }
+}
+
 .parceiro-links {
   display: flex;
   flex-wrap: wrap;
