@@ -904,6 +904,14 @@ header {
     transform: translateY(-3px);
     box-shadow: 0 8px 22px var(--partner-cta-shadow);
   }
+
+  .parceiro-links a svg {
+    transition: transform 220ms ease;
+  }
+
+  .parceiro-links a:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .hero-parceiro[data-parceiro="japa"] {
