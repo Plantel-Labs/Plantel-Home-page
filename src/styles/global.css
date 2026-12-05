@@ -790,8 +790,55 @@ header {
 }
 
 .hero-parceiro[data-parceiro="fenix"] {
+  height: auto;
+  min-height: var(--hero-height);
+  padding-block: 24px;
   background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix.webp");
   background-position: center 100px;
+}
+
+[data-parceiro="fenix"] .parceiro-links {
+  width: min(100%, 440px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-parceiro="fenix"] .parceiro-links a {
+  min-height: 48px;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #ffb780;
+  border-radius: 12px;
+  background: #251914;
+  color: #ffdfc6;
+}
+
+[data-parceiro="fenix"] .parceiro-links a[data-variant="pro"] {
+  border-color: #ffbf70;
+  background: linear-gradient(115deg, #ffac54, #ff7842);
+  color: #24140e;
+}
+
+[data-parceiro="fenix"] .parceiro-links svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  [data-parceiro="fenix"] .parceiro-links {
+    width: min(100%, 320px);
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-parceiro="fenix"] .parceiro-links a {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  [data-parceiro="fenix"] .parceiro-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #f680443f;
+  }
 }
 
 .hero-parceiro[data-parceiro="japa"] {

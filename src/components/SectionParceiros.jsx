@@ -12,6 +12,10 @@ const parceiros = [
     id: "fenix",
     name: "Fênix",
     link: "https://fenixconcursosmilitares.com.br/",
+    links: [
+      { label: t("Mentoria Pro"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=pro", variant: "pro" },
+      { label: t("Mentoria Básica"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=basico", variant: "basic" },
+    ],
     className: "logo-parceiros logo-fenix",
     label: "Fênix Concursos Militares",
     imageSrc: "/Logo_parceiros/logofenix.webp",
@@ -63,8 +67,15 @@ export default function SectionParceiros() {
           {parceiro.links && (
             <div className="parceiro-links">
               {parceiro.links.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-variant={link.variant}
+                >
                   {link.label}
+                  {link.variant && <ArrowUpRight size={18} aria-hidden="true" />}
                 </a>
               ))}
             </div>
