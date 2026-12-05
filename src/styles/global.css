@@ -397,12 +397,6 @@ header {
   margin-bottom: 10px;
 }
 
-#text-cupom{
-  text-align: center;
-  font-size: 1.5rem;
-  color: var(--primary-color)
-}
-
 .text-info-out {
   font-weight: 400;
   font-size: 1.2rem;
@@ -439,10 +433,40 @@ header {
   width: calc(100% - 48px);
 }
 
-#parceiros #text-cupom {
+.partner-coupon {
   display: block;
   margin-top: 12px;
-  font-size: inherit;
+}
+
+.partner-coupon-button {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary-color);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.partner-coupon-button:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.partner-coupon-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.partner-coupon-status {
+  display: block;
+  font-size: 0.875rem;
 }
 
 /* ======================================================

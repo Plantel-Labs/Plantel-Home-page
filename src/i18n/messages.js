@@ -1,4 +1,7 @@
 const rows = [
+['Copiar cupom {code}','Copy coupon {code}','Copiar cupón {code}'],
+['Cupom copiado!','Coupon copied!','¡Cupón copiado!'],
+['Não foi possível copiar o cupom.','Unable to copy the coupon.','No se pudo copiar el cupón.'],
 ['Escolha uma região para acessar o Plantel em um dos idiomas disponíveis. O conteúdo é o mesmo em todos os países.','Choose a region to access Plantel in one of the available languages. Content is the same in every country.','Elige una región para acceder a Plantel en uno de los idiomas disponibles. El contenido es el mismo en todos los países.'],
 ['América do Sul','South America','América del Sur'],['América do Norte','North America','América del Norte'],['Europa','Europe','Europa'],['África','Africa','África'],['Ásia','Asia','Asia'],['Oceania','Oceania','Oceanía'],
 ['Brasil','Brazil','Brasil'],['Colômbia','Colombia','Colombia'],['Estados Unidos','United States','Estados Unidos'],['Canadá','Canada','Canadá'],['México','Mexico','México'],['Espanha','Spain','España'],['Reino Unido','United Kingdom','Reino Unido'],['Irlanda','Ireland','Irlanda'],['África do Sul','South Africa','Sudáfrica'],['Nigéria','Nigeria','Nigeria'],['Quênia','Kenya','Kenia'],['Índia','India','India'],['Singapura','Singapore','Singapur'],['Filipinas','Philippines','Filipinas'],['Austrália','Australia','Australia'],['Nova Zelândia','New Zealand','Nueva Zelanda'],['Uruguai','Uruguay','Uruguay'],['Peru','Peru','Perú'],

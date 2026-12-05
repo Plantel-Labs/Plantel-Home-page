@@ -1,4 +1,9 @@
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { t } from '../i18n/index.js';
+
+const couponCode = "PLANTEL10";
+
 const parceiros = [
   {
     id: "cosseno",
@@ -34,14 +39,40 @@ const parceiros = [
   },
 ];
 
-import { ArrowUpRight } from "lucide-react";
-
 export default function SectionParceiros() {
+  const [copyStatus, setCopyStatus] = useState("");
+
+  async function copyCoupon() {
+    try {
+      await navigator.clipboard.writeText(couponCode);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+  }
+
+  const copyMessage = {
+    copied: t("Cupom copiado!"),
+    error: t("Não foi possível copiar o cupom."),
+  }[copyStatus];
+
   return (
     <section id="parceiros" className="secao">
       <h2>{t("Parceiros")}</h2>
       <div className="line"></div>
-      <p className="text-info-out"> {t("Nossos mais singelos agradecimentos aos parceiros que promovem e contribuem para a comunidade do Plantel de Dúvidas. Entre nas comunidades para ter acesso aos benefícios exclusivos oferecidos pelos parceiros!")} <strong id="text-cupom">{t("Use o cupom: PLANTEL10")}</strong>
+      <p className="text-info-out"> {t("Nossos mais singelos agradecimentos aos parceiros que promovem e contribuem para a comunidade do Plantel de Dúvidas. Entre nas comunidades para ter acesso aos benefícios exclusivos oferecidos pelos parceiros!")}
+        <span className="partner-coupon">
+          <button
+            type="button"
+            className="partner-coupon-button"
+            aria-label={t("Copiar cupom {code}", { code: couponCode })}
+            onClick={copyCoupon}
+          >
+            {t(`Use o cupom: ${couponCode}`)}
+            {copyStatus === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+          </button>
+          <span className="partner-coupon-status" role="status">{copyMessage}</span>
+        </span>
       </p>
 
       {parceiros.map((parceiro) => (
