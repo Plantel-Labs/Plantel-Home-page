@@ -790,8 +790,9 @@ header {
 }
 
 .hero-parceiro[data-parceiro="fenix"] {
-  background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix.webp");
-  background-position: center 100px;
+  background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix.webp?v=20261205");
+  background-position: left center;
+  background-attachment: scroll;
 }
 
 .hero-parceiro:is([data-parceiro="fenix"], [data-parceiro="puppin"]) {
@@ -2190,9 +2191,12 @@ body.dark-theme .hamburger .bar:after {
     background-position: center 25px;
   }
 
-.hero-parceiro[data-parceiro="fenix"] {
-    background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix-cel.webp");
-    background-position: center 50px;
+  .hero-parceiro[data-parceiro="fenix"] {
+    background-image: var(--gradient-overlay), url("/fundo_parceiros/fênix-cel.webp?v=20261205");
+    background-color: #101117;
+    background-position: center;
+    background-size: cover, 100% auto;
+    background-repeat: no-repeat;
   }
 
   .hero-parceiro[data-parceiro="japa"] {
