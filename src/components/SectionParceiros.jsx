@@ -13,8 +13,8 @@ const parceiros = [
     name: "Fênix",
     link: "https://fenixconcursosmilitares.com.br/",
     links: [
-      { label: t("Mentoria Pro"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=pro", variant: "pro" },
-      { label: t("Mentoria Básica"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=basico", variant: "basic" },
+      { label: t("Mentoria Pro"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=pro", featured: true },
+      { label: t("Mentoria Básica"), href: "https://fenixconcursosmilitares.com.br/mentorias?tipo=basico" },
     ],
     className: "logo-parceiros logo-fenix",
     label: "Fênix Concursos Militares",
@@ -24,7 +24,7 @@ const parceiros = [
     id: "puppin",
     name: "Thay Puppin",
     links: [
-      { label: "EFOMM - TURMA 2", href: "https://pay.kiwify.com.br/OyFUYjX?afid=1vBM9oo8" },
+      { label: "EFOMM - TURMA 2", href: "https://pay.kiwify.com.br/OyFUYjX?afid=1vBM9oo8", featured: true },
       { label: "CLUBE DA REDAÇÃO", href: "https://pay.kiwify.com.br/ctsiQfg?afid=W5fMhBRq" },
       { label: "EFOMM - TURMA (MENSAL)", href: "https://pay.kiwify.com.br/Vb6d4Sk?afid=EP5FoOSU" },
     ],
@@ -72,10 +72,10 @@ export default function SectionParceiros() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-variant={link.variant}
+                  data-featured={link.featured ? "" : undefined}
                 >
                   {link.label}
-                  {link.variant && <ArrowUpRight size={18} aria-hidden="true" />}
+                  <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               ))}
             </div>
