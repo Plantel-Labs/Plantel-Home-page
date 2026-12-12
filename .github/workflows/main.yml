@@ -76,7 +76,8 @@ jobs:
       run: |
         test -n "$SSH_PRIVATE_KEY" && test -n "$SSH_KNOWN_HOSTS" || { echo "::error::Secrets SSH ausentes"; exit 1; }
         install -d -m 700 ~/.ssh
-        (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key; printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts)
+        (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key; printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts)
+        ssh-keygen -y -P '' -f ~/.ssh/deploy_key > /dev/null 2>&1 || { echo "::error::SSH_PRIVATE_KEY inválida: confira formato, quebras de linha e se a chave não tem senha"; exit 1; }
 
     - name: 📂 Sync files (${{ env.MODE }})
       env:
