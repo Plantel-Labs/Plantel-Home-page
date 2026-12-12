@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { TRACKING_ENABLED } from '../src/marketing/config.js';
 const { chromium } = await import(process.env.PLANTEL_PLAYWRIGHT ?? 'playwright');
 
 const origin = 'https://planteldeduvidas.com.br';
@@ -68,6 +69,8 @@ async function context(options) {
     if (url.searchParams.has('event') && ['www.google-analytics.com', 'www.facebook.com'].includes(url.host)) {
       requests.push(url.href);
       events.push(JSON.parse(url.searchParams.get('event')));
+    } else if (/(^|\.)(google-analytics|googletagmanager|doubleclick)\.com$|(^|\.)facebook\.(com|net)$/.test(url.host)) {
+      requests.push(url.href);
     }
     await route.fulfill({ status: 204, body: '' });
   });
@@ -94,6 +97,26 @@ async function settings(page, analytics, advertising, open = 'Preferências de c
   await page.getByRole('checkbox', { name: /Mensuração/ }).setChecked(advertising);
   await button(page, 'Salvar preferências').click();
   await settled(page);
+}
+
+if (!TRACKING_ENABLED) {
+  try {
+    const ctx = await context();
+    const page = await ctx.newPage();
+    for (const pathname of files.keys()) {
+      await page.goto(origin + pathname + campaign);
+      await settled(page);
+      assert.equal(await page.locator('.plantel-consent').count(), 0, pathname);
+    }
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await ctx.cookies(), []);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+    console.log('Chromium OK: tracking disabled, no tracker requests, consent UI or cookies on seven routes.');
+  } finally {
+    await browser.close();
+  }
+  process.exit(0);
 }
 
 try {
