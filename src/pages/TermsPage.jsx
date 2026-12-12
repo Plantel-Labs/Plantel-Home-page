@@ -1,6 +1,7 @@
 import { ExternalLink, FileCheck2, Mail } from "lucide-react";
 import "./PrivacyPage.css";
 import LegalHeader from "../components/LegalHeader.jsx";
+import { TRACKING_ENABLED } from "../marketing/config.js";
 
 const contacts = ["planteldeduvidas@gmail.com", "plantelduvidas@gmail.com"];
 
@@ -27,7 +28,7 @@ export default function TermsPage() {
           </nav>
 
           <article className="privacy-content">
-            <section id="aceitacao"><h2>1. Aceitação dos termos</h2><p>O acesso e o uso desta homepage estão sujeitos a estes Termos de Uso. A Política de Privacidade descreve o tratamento de dados. As autorizações opcionais de análise e mensuração são escolhidas separadamente em “Preferências de cookies”.</p></section>
+            <section id="aceitacao"><h2>1. Aceitação dos termos</h2><p>O acesso e o uso desta homepage estão sujeitos a estes Termos de Uso. A Política de Privacidade descreve o tratamento de dados.{TRACKING_ENABLED && " As autorizações opcionais de análise e mensuração são escolhidas separadamente em “Preferências de cookies”."}</p></section>
 
             <section id="projeto"><h2>2. Sobre o Plantel de Dúvidas</h2><p>O Plantel de Dúvidas é um projeto educacional independente que reúne informações, comunidades, materiais, calendários e indicações úteis para estudantes.</p><p>O projeto não representa, não integra e não possui vínculo oficial com a Marinha do Brasil, Forças Armadas, escolas militares, bancas organizadoras ou órgãos públicos mencionados no site.</p></section>
 

@@ -9,6 +9,12 @@
 - A política de cookies descrevia apenas armazenamento funcional. A política de privacidade previa revisão caso houvesse análise. Os Termos já descreviam links de afiliados e condições de serviços de terceiros.
 - Os principais riscos de duplicidade são GTM ou scripts injetados pelo servidor, o `page_view` padrão de configuração do GA4, o histórico da métrica otimizada, callbacks da Meta e âncoras de seção.
 
+## Controle de ativação
+
+O rastreamento está **desativado** por padrão em `src/marketing/config.js` (`TRACKING_ENABLED = false`). Nesse estado, `src/marketing/index.js` não carrega `tracking.js`: nenhum SDK, aviso ou botão de preferências é exibido, e as políticas de Privacidade e de Cookies e os Termos mostram o texto correspondente ao site sem rastreamento. A implementação completa permanece em `tracking.js`, `model.js`, `vendors.js` e `preferences.js`.
+
+Para ativar, após a liberação jurídica, altere a constante para `true` por PR e rode `npm run build`, `node --test` e `node scripts/marketing-browser.mjs`. O teste Chromium lê o mesmo controle: desativado, verifica a ausência de requisições, aviso e cookies; ativado, executa a suíte completa.
+
 ## Arquitetura e arquivos
 
 A integração direta atende às duas entradas com os mesmos controles. Cada documento solicita cada SDK de forma assíncrona no máximo uma vez. O módulo só habilita coleta em `https://planteldeduvidas.com.br` e em caminhos públicos conhecidos. A base canônica é usada em `page_location` do Google. O GA4 recebe `send_page_view: false`, Google Signals e sinais de personalização desabilitados. As permissões de anúncios do Google permanecem negadas. A Meta inicializa sem dados de correspondência, desabilita `autoConfig` e o rastreamento de histórico pelo SDK. Cliques são capturados por delegação e a navegação prossegue imediatamente.
@@ -18,7 +24,7 @@ O visitante pode aceitar, rejeitar ou salvar escolhas independentes. O registro 
 | Arquivo | Papel |
 | --- | --- |
 | `index.html`, `efomm/index.html` | Entradas do módulo e política de referrer `strict-origin`. A EFOMM também inclui marcações de contato e parceria. |
-| `src/marketing/index.js`, `model.js`, `vendors.js` | Consentimento, SDKs, classificação, atribuição e catálogo controlado de valores. |
+| `src/marketing/config.js`, `index.js`, `tracking.js`, `model.js`, `vendors.js` | Consentimento, SDKs, classificação, atribuição e catálogo controlado de valores. |
 | `src/marketing/preferences.js`, `preferences.css` | Aviso, botão de reabertura e diálogo de preferências com navegação por teclado. |
 | `src/App.jsx`, `src/components/LegalHeader.jsx` | Notificação da volta do calendário à home e tolerância ao bloqueio de armazenamento do tema. |
 | `src/components/Footer.jsx`, `SectionParceiros.jsx`, `plantel_Labs/headerLabs.jsx`, `src/pages/PlantelLab.jsx` | Marcações em ações cujo destino, sozinho, é insuficiente para identificar a intenção. |
