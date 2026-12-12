@@ -25,7 +25,10 @@ import SectionPlantelListas from "./components/SectionPlantelListas.jsx";
 const HEADER_OFFSET = 80;
 
 export default function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try { return globalThis.window?.localStorage.getItem("theme") === "dark"; }
+    catch { return false; }
+  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [labsNoticeOpen, setLabsNoticeOpen] = useState(false);
   const [showCalendar, setShowCalendar] = useState(() => globalThis.window?.location.hash === '#calendario');
@@ -60,16 +63,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    if (storedTheme === "dark") {
-      setIsDarkMode(true);
-      document.body.classList.add("dark-theme");
-    }
-  }, []);
-
-  useEffect(() => {
     document.body.classList.toggle("dark-theme", isDarkMode);
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    try { localStorage.setItem("theme", isDarkMode ? "dark" : "light"); } catch { /* Tema válido nesta página. */ }
   }, [isDarkMode]);
 
   useEffect(() => {
@@ -131,6 +126,7 @@ export default function App() {
     event.preventDefault();
     const { pathname, search } = window.location;
     window.history.replaceState(window.history.state, '', pathname + search);
+    window.dispatchEvent(new Event('plantel:pagechange'));
     returningFromCalendar.current = true;
     setShowCalendar(false);
   }

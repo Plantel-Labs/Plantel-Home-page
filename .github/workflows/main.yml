@@ -1,15 +1,36 @@
+name: 🚀 Deploy website on push
+
 on:
   push:
     branches:
       - main
-name: 🚀 Deploy website on push
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run simula a sincronização; publish grava no servidor"
+        type: choice
+        options:
+          - dry-run
+          - publish
+        default: dry-run
+
+permissions:
+  contents: read
+
+# Um deploy por vez. Execuções novas aguardam a atual terminar, sem cancelá-la.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
-  web-deploy:
-    name: 🎉 Deploy
+  build:
+    name: 🔨 Build
     runs-on: ubuntu-latest
     steps:
     - name: 🚚 Get latest code
       uses: actions/checkout@v6
+      with:
+        persist-credentials: false
 
     - name: 🔧 Setup Node
       uses: actions/setup-node@v4
@@ -22,17 +43,61 @@ jobs:
     - name: 🔨 Build project
       run: npm run build
 
-    - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+    - name: 📤 Upload build
+      uses: actions/upload-artifact@v4
       with:
-        server: ${{ secrets.ftp_host }}
-        username: ${{ secrets.ftp_user }}
-        password: ${{ secrets.ftp_password }}
-        log-level: verbose
-        protocol: ftp
-        port: 21
-        local-dir: ./dist/
-        server-dir: ./
-        exclude: |
-          **/.git*
-          **/.git*/**
+        name: site-dist
+        path: dist/
+        include-hidden-files: true # .htaccess faz parte do site
+        if-no-files-found: error
+        retention-days: 7
+
+  deploy:
+    name: 🎉 Deploy
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions: {}
+    env:
+      # Push em main só publica quando a variável DEPLOY_MODE vale "publish".
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (vars.DEPLOY_MODE == 'publish' && 'publish' || 'dry-run') }}
+    steps:
+    - name: 📥 Download build
+      uses: actions/download-artifact@v4
+      with:
+        name: site-dist
+        path: dist
+
+    - name: 🔐 Configure SSH
+      env:
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      run: |
+        test -n "$SSH_PRIVATE_KEY" && test -n "$SSH_KNOWN_HOSTS" || { echo "::error::Secrets SSH ausentes"; exit 1; }
+        install -d -m 700 ~/.ssh
+        (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key; printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts)
+
+    - name: 📂 Sync files (${{ env.MODE }})
+      env:
+        SSH_HOST: ${{ secrets.SSH_HOST }}
+        SSH_PORT: ${{ secrets.SSH_PORT }}
+        SSH_USER: ${{ secrets.SSH_USER }}
+        SSH_DEPLOY_PATH: ${{ secrets.SSH_DEPLOY_PATH }}
+      run: |
+        case "$SSH_DEPLOY_PATH" in
+          ""|/|.|./) echo "::error::SSH_DEPLOY_PATH ausente ou inseguro"; exit 1 ;;
+        esac
+        test -f dist/index.html && test -f dist/.htaccess || { echo "::error::Build incompleto"; exit 1; }
+        options=()
+        if [ "$MODE" != publish ]; then options+=(--dry-run); fi
+        # Sem --delete: arquivos que existem apenas no servidor são preservados.
+        rsync --recursive --links --times --compress --protect-args \
+          --chmod=D755,F644 --exclude='.git*' \
+          --itemize-changes --stats "${options[@]}" \
+          -e "ssh -p ${SSH_PORT:-22} -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+          dist/ "$SSH_USER@$SSH_HOST:$SSH_DEPLOY_PATH/"
+
+    - name: 🧹 Remove SSH key
+      if: always()
+      run: rm -f ~/.ssh/deploy_key

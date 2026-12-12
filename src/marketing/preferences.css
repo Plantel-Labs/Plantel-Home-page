@@ -1,0 +1,49 @@
+.plantel-consent {
+  position: fixed;
+  z-index: 10000;
+  inset-inline-start: max(12px, env(safe-area-inset-left));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  font: 400 0.875rem/1.4 system-ui, sans-serif;
+  color: #172538;
+}
+
+.plantel-consent [hidden] { display: none; }
+
+.plantel-consent-notice,
+.plantel-consent dialog {
+  box-sizing: border-box;
+  width: min(29rem, calc(100vw - 28px));
+  margin: 0;
+  padding: 1rem;
+  color: #172538;
+  background: #fff;
+  border: 1px solid #758198;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 22px #101d3238;
+}
+
+.plantel-consent dialog {
+  margin: auto;
+  max-height: calc(100dvh - 28px);
+}
+
+.plantel-consent dialog::backdrop { background: #0a162e88; }
+.plantel-consent h2 { margin: 0 0 0.5rem; font: 700 1.25rem/1.25 system-ui, sans-serif; }
+.plantel-consent p { margin: 0 0 0.75rem; }
+.plantel-consent a { color: #173b77; text-decoration: underline; }
+.plantel-consent label { display: block; padding-block: 0.4rem; }
+.plantel-consent-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.plantel-consent form .plantel-consent-actions { margin-top: 0.75rem; }
+
+.plantel-consent button {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #526481;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #172538;
+  font: 600 0.875rem/1.25 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.plantel-consent :focus-visible { outline: 3px solid #2456a0; outline-offset: 2px; }
