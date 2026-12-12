@@ -197,6 +197,7 @@ export default function PlantelLab() {
                 <span>Fale com a nossa equipe.</span>
               </h2>
                 <a
+                data-marketing-service="contato"
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"

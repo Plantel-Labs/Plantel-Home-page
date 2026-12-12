@@ -2,11 +2,14 @@ import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function LegalHeader() {
-  const [isDarkMode, setIsDarkMode] = useState(() => globalThis.window?.localStorage.getItem("theme") === "dark");
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try { return globalThis.window?.localStorage.getItem("theme") === "dark"; }
+    catch { return false; }
+  });
 
   useEffect(() => {
     document.body.classList.toggle("dark-theme", isDarkMode);
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    try { localStorage.setItem("theme", isDarkMode ? "dark" : "light"); } catch { /* Tema válido nesta página. */ }
   }, [isDarkMode]);
 
   return (

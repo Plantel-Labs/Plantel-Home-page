@@ -14,7 +14,7 @@ export default function TermsPage() {
           <span><FileCheck2 size={17} /> CONDIÇÕES DE ACESSO</span>
           <h1>Termos de Uso</h1>
           <p>Estes termos estabelecem as condições para acessar e utilizar a homepage e os conteúdos do Plantel de Dúvidas.</p>
-          <small>Última atualização: 15 de outubro de 2026</small>
+          <small>Última atualização: 12 de dezembro de 2026</small>
         </div>
 
         <div className="privacy-layout">
@@ -27,7 +27,7 @@ export default function TermsPage() {
           </nav>
 
           <article className="privacy-content">
-            <section id="aceitacao"><h2>1. Aceitação dos termos</h2><p>Ao acessar ou utilizar esta homepage, você declara que leu e concorda com estes Termos de Uso e com a Política de Privacidade. Caso não concorde, interrompa o uso do site.</p></section>
+            <section id="aceitacao"><h2>1. Aceitação dos termos</h2><p>O acesso e o uso desta homepage estão sujeitos a estes Termos de Uso. A Política de Privacidade descreve o tratamento de dados. As autorizações opcionais de análise e mensuração são escolhidas separadamente em “Preferências de cookies”.</p></section>
 
             <section id="projeto"><h2>2. Sobre o Plantel de Dúvidas</h2><p>O Plantel de Dúvidas é um projeto educacional independente que reúne informações, comunidades, materiais, calendários e indicações úteis para estudantes.</p><p>O projeto não representa, não integra e não possui vínculo oficial com a Marinha do Brasil, Forças Armadas, escolas militares, bancas organizadoras ou órgãos públicos mencionados no site.</p></section>
 

@@ -91,6 +91,7 @@ export default function SectionParceiros() {
             src={parceiro.imageSrc}
             alt={parceiro.name}
             className={parceiro.className}
+            data-marketing-partner={parceiro.link ? parceiro.id : undefined}
             onClick={parceiro.link ? () => window.open(parceiro.link, "_blank") : undefined}
           />
           {/*
@@ -132,6 +133,7 @@ export default function SectionParceiros() {
       <p className="parceria-convite"> {t("Seu trabalho pode ajudar nossos estudantes a ir mais longe? Se você oferece cursos, materiais ou mentorias para vestibulares e concursos, venha somar à comunidade do Plantel. Fale com a nossa equipe para apresentar sua proposta e levar novas oportunidades de preparação aos nossos alunos.")} </p>
       <a
         className="parceria-whatsapp"
+        data-marketing-service="parceria"
         href={`https://wa.me/5524999216327?text=${encodeURIComponent(t("Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pela home page do Plantel."))}`}
         target="_blank"
         rel="noopener noreferrer"

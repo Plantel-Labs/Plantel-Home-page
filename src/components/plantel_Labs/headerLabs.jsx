@@ -35,7 +35,7 @@ export default function PlabHeader() {
             <a href="" className="plab-header__link" onClick={(e) => irPara(e, "#projetos")}>Projetos</a>
             <a href="" className="plab-header__link" onClick={(e) => irPara(e, "#time")}> Time</a>
             <a href="/" className="plab-header__link">Voltar ao Plantel</a>
-            <a href={`https://wa.me/5524999216327?text=${encodeURIComponent("Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pelo Plantel Labs.")}`}
+            <a data-marketing-service="parceria" href={`https://wa.me/5524999216327?text=${encodeURIComponent("Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pelo Plantel Labs.")}`}
         target="_blank" rel="noopener noreferrer" className="plab-header__cta">Fale com o time</a>
           </nav>
 
@@ -65,7 +65,7 @@ export default function PlabHeader() {
           <a href="#projetos" onClick={() => setIsMenuOpen(false)}>Projetos</a>
           <a href="#time" onClick={() => setIsMenuOpen(false)}>Time</a>
           <a href="/" onClick={() => setIsMenuOpen(false)}>Voltar ao Plantel</a>
-          <a href={`https://wa.me/5524999216327?text=${encodeURIComponent("Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pelo Plantel Labs.")}`}
+          <a data-marketing-service="parceria" href={`https://wa.me/5524999216327?text=${encodeURIComponent("Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pelo Plantel Labs.")}`}
           target="_blank" rel="noopener noreferrer">
             Fale com o time
           </a>
