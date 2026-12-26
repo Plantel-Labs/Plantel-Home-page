@@ -69,13 +69,22 @@
 .plab-time__grid {
     position: relative;
     z-index: 2;
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
+
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 24px;
+
+    width: 100%;
+    max-width: 1272px;
+    margin: 0 auto;
+}
+
+.plab-time__grid > * {
+    flex: 0 1 300px;
+    min-width: 0;
+    max-width: 300px;
+    box-sizing: border-box;
 }
 
 .plab-member {
@@ -157,18 +166,150 @@
     margin: 0 0 18px;
 }
 
+.plab-member__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.plab-member__social {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #222222;
+}
+
+.plab-member__social:empty {
+    display: none;
+}
+
+.plab-member__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: #A7A7A7;
+    border: 1px solid #292929;
+    border-radius: 8px;
+
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.plab-member__social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.plab-member__social-link:hover {
+    color: #000000;
+    background: #01ff09;
+    border-color: #01ff09;
+    transform: translateY(-3px);
+}
+
+.plab-member__social-link:focus-visible {
+    outline: 2px solid #01ff09;
+    outline-offset: 3px;
+}
+
+.plab-time__curriculo {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: 650px;
+    margin: 64px auto 0;
+
+    text-align: center;
+}
+
+.plab-time__curriculo h3 {
+    margin: 0 0 12px;
+    width: 30ch;
+    color: #FFFFFF;
+
+    font-size: clamp(50px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.plab-time__curriculo p {
+    margin: 0 0 24px;
+
+    color: #A7A7A7;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.plab-time__curriculo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 24px;
+
+    color: #01ff09;
+    background: transparent;
+
+    border: 1px solid #01ff09;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.plab-time__curriculo-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.plab-time__curriculo-btn:hover {
+    color: #000000;
+    background: #01ff09;
+
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #01ff0930;
+}
+
+.plab-time__curriculo-btn:focus-visible {
+    outline: 2px solid #01ff09;
+    outline-offset: 4px;
+}
+
 
 
 /* ---------- MOBILE ---------- */
 @media (max-width: 1190px) {
 
   .plab-time {
-    padding: 6rem 2.5rem;
-  }
+        padding: 6rem 2.5rem;
+    }
 
-  .plab-time__grid {
-    gap: 20px;
-  }
+    .plab-time__grid {
+        --columns: 3;
+        --gap: 20px;
+    }
 
 }
 
@@ -177,54 +318,77 @@
 /* intermediário: duas colunas */
 @media (max-width: 760px) {
 
-  .plab-time {
-    padding: 5rem 2rem;
-  }
+   .plab-time {
+        padding: 5rem 2rem;
+    }
 
-  .plab-time__header {
-    margin-bottom: 44px;
-  }
+    .plab-time__grid {
+        --columns: 2;
+    }
 
-  .plab-time__text {
-    font-size: 16px;
-  }
+    .plab-time__header {
+        margin-bottom: 44px;
+    }
 
-  .plab-time::before {
-    top: -80px;
-    height: 130px;
-  }
+    .plab-time__text {
+        font-size: 16px;
+    }
 
-  .plab-member__content h3 {
-    font-size: 21px;
-  }
+    .plab-time::before {
+        top: -80px;
+        height: 130px;
+    }
 
+    .plab-member__content h3 {
+        font-size: 21px;
+    }
 }
 
 @media (max-width: 600px) {
 
-  .plab-time {
-    padding: 4rem 1.25rem;
-  }
+    .plab-time {
+        padding: 4rem 1.25rem;
+    }
 
-  .plab-time__grid {
-    grid-template-columns: minmax(260px, 340px);
-    justify-content: center;
-    gap: 18px;
-  }
+    .plab-time__grid {
+        --columns: 1;
+        --gap: 18px;
+    }
 
-  .plab-time__title {
-    font-size: clamp(28px, 8vw, 38px);
-  }
+    .plab-time__grid > * {
+        max-width: 340px;
+    }
 
-  .plab-time__text {
-    font-size: 15px;
-  }
+    .plab-time__title {
+        font-size: clamp(28px, 8vw, 38px);
+    }
 
-  .plab-time::before {
-    top: -50px;
-    left: -20%;
-    width: 140%;
-    height: 90px;
-  }
+    .plab-time__text {
+        font-size: 15px;
+    }
 
+    .plab-time::before {
+        top: -50px;
+        left: -20%;
+        width: 140%;
+        height: 90px;
+    }
+
+
+    .plab-time__curriculo {
+        margin-top: 40px;
+    }
+    .plab-time__curriculo h3{
+        width: 20ch;
+        font-size: 40px;
+    }
+
+    .plab-time__curriculo p {
+        font-size: 14px;
+    }
+
+    .plab-time__curriculo-btn {
+        padding: 14px 18px;
+        font-size: 14px;
+    }
 }

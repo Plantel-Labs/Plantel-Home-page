@@ -5,38 +5,50 @@ const membros = [
     foto: "/images/membros/Ygor.webp",
     tecnologias: [],
     descricao:
-      "CEO do Plantel de Dúvidas e gerente de projetos."
+      "CEO do Plantel de Dúvidas e gerente de projetos.",
+    redes: {
+      linkedin: "",
+      github: "",
+      lattes: ""
+    }
   },
   {
     nome: "Eduardo Hastenreiter",
     cargo: "CEO",
     foto: "/images/membros/Eduardo2.webp",
     tecnologias: [],
-    descricao:"CEO do Plantel de Dúvidas e incentivador do projeto."
+    descricao:"CEO do Plantel de Dúvidas e incentivador do projeto.",
+    redes: {
+      linkedin: "",
+      github: "",
+      lattes: ""
+    }
   },
   {
-    nome: "Vitor Rodrigues Campelo",
-    cargo: "CPO - Chief Product Officer",
-    foto: "/images/membros/Vitor.webp",
-    tecnologias: [],
-    descricao:
-      "Responsável pelo desenvolvimento dos sistemas."
-  },
-  {
-    nome: "Gabriel",
+    nome: "Gabriel Suliano",
     cargo: "Desenvolvedor",
     foto: "/images/membros/Gabriel.webp",
     tecnologias: [],
     descricao:
-      "Responsável pela organização e desenvolvimento dos sistemas."
+      "Responsável pela organização e desenvolvimento dos sistemas.",
+    redes: {
+      linkedin: "",
+      github: "github.com/GabrielSuliano",
+      lattes: ""
+    }
   },
   {
-    nome: "Pedro",
+    nome: "Pedro Alexandrino",
     cargo: "Desenvolvedor",
     foto: "/images/membros/Pedro.webp",
     tecnologias: [],
     descricao:
-      "Responsável pelo desenvolvimento dos sistemas."
+      "Responsável pelo desenvolvimento dos sistemas.",
+    redes: {
+      linkedin: "",
+      github: "",
+      lattes: ""
+    }
   },
   {
     nome: "Samuel Davy Valentim",
@@ -44,7 +56,12 @@ const membros = [
     foto: "/images/membros/Samuel.webp",
     tecnologias: [],
     descricao:
-      "Responsável pelo desenvolvimento dos sistemas."
+      "Responsável pelo desenvolvimento dos sistemas.",
+    redes: {
+      linkedin: "",
+      github: "github.com/Samuelcoder7",
+      lattes: ""
+    }
   },
   {
     nome: "Miqueias Carvalho",
@@ -52,7 +69,13 @@ const membros = [
     foto: "/images/membros/Miqueias2.webp",
     tecnologias: [],
     descricao:
-      "Responsável pelo desenvolvimento dos sistemas."
+      "Responsável pelo desenvolvimento dos sistemas.",
+    
+    redes: {
+      linkedin: "",
+      github: "https://github.com/Miqueias-Carvalho",
+      lattes: ""
+    }
   }
 ]
 export default membros;
