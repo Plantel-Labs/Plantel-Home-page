@@ -12,6 +12,10 @@ import Footer from "../components/plantel_Labs/footerLabs.jsx";
 import Header from "../components/plantel_Labs/headerLabs.jsx";
 import { Code2, Users, Lightbulb, BarChart3 } from "lucide-react";
 import { useState, useEffect } from "react";
+import {
+  FileIcon,
+  ArrowUpRightIcon
+} from "../components/icons/Icons";
 
 const linkWhatsapp = `https://wa.me/5524999216327?text=${encodeURIComponent(
   "Olá, tenho interesse em ser parceiro do Plantel de Dúvidas. Vim pelo Plantel Labs."
@@ -185,6 +189,30 @@ export default function PlantelLab() {
                 membro={membro}
               />
             ))}
+
+          </div>
+          <div className="plab-time__curriculo revelar">
+
+            <h3>Conheça nossas competências</h3>
+
+            <p>
+              Conheça a formação, as experiências e as
+              qualificações dos profissionais que fazem
+              parte do Plantel Labs.
+            </p>
+
+            <a
+              href="../public/documentos/Curriculo_Equipe_Plantel_Labs.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="plab-time__curriculo-btn"
+            >
+              <FileIcon />
+
+              Currículo da equipe
+
+              <ArrowUpRightIcon />
+            </a>
 
           </div>
         </section>
